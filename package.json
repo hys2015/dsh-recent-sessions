@@ -1,0 +1,59 @@
+{
+  "name": "dsh-recent-sessions",
+  "version": "0.1.0",
+  "description": "最近会话：在左侧工作区上方增加跨工作区的最近活动会话区域，活跃优先、紧凑单行、点击直达。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hys2015/dsh-recent-sessions.git"
+  },
+  "homepage": "https://github.com/hys2015/dsh-recent-sessions#readme",
+  "bugs": {
+    "url": "https://github.com/hys2015/dsh-recent-sessions/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "sidebar",
+    "recent-sessions",
+    "workspace",
+    "sessions"
+  ],
+  "scripts": {
+    "test": "node --test test/client.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}
