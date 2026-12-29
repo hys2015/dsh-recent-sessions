@@ -6,7 +6,7 @@
 <p>跨工作区聚合 · 活跃优先置顶 · 紧凑单行 · 原生右键菜单 · 纯前端零侵入</p>
 
 <p>
-  <a href="https://github.com/hys2015/dsh-recent-sessions/releases/tag/v0.1.0"><img alt="version" src="https://img.shields.io/badge/version-0.1.0-4D6BFE?style=flat-square"></a>
+  <a href="https://github.com/hys2015/dsh-recent-sessions/releases/tag/v0.1.1"><img alt="version" src="https://img.shields.io/badge/version-0.1.1-4D6BFE?style=flat-square"></a>
   <img alt="DSH compatibility" src="https://img.shields.io/badge/DSH-%3E%3D0.3.0--rc.2-4D6BFE?style=flat-square">
   <img alt="pure frontend zero disk" src="https://img.shields.io/badge/%E6%9E%B6%E6%9E%84-%E7%BA%AF%E5%89%8D%E7%AB%AF%E9%9B%B6%E8%90%BD%E7%9B%98-4D6BFE?style=flat-square">
   <img alt="zero token injection" src="https://img.shields.io/badge/Token%20%E6%B3%A8%E5%85%A5-0%20%E5%BC%80%E9%94%80-2ea043?style=flat-square">
@@ -35,24 +35,24 @@
 
 ## 快速安装
 
-要求：DSH `>=0.3.0-rc.2 <0.4.0-0`（在 DSH `0.3.0-rc.4` 桌面端实测验证）。纯 JS 零编译依赖，无需构建授权。
+要求：DSH `>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（在 DSH `0.3.0-rc.4` / `0.4.0-rc.1` 桌面端实测验证）。纯 JS 零编译依赖，无需构建授权。
 
 **方式一：图形化安装（桌面应用 / Web 设置页，推荐）**
 
-打开 `设置 → 插件 → 添加插件`，填入固定版本（已验证 `0.1.0`）：
+打开 `设置 → 插件 → 添加插件`，填入固定版本（已验证 `0.1.1`）：
 
 ```text
-github:hys2015/dsh-recent-sessions#v0.1.0
+github:hys2015/dsh-recent-sessions#v0.1.1
 ```
 
 **方式二：命令行安装**
 
 ```sh
 # 桌面端（DeepSeek Harness Desktop）
-dsh plugin --profile desktop add github:hys2015/dsh-recent-sessions#v0.1.0
+dsh plugin --profile desktop add github:hys2015/dsh-recent-sessions#v0.1.1
 
 # Web 端（dsh web）
-dsh plugin --profile web add github:hys2015/dsh-recent-sessions#v0.1.0
+dsh plugin --profile web add github:hys2015/dsh-recent-sessions#v0.1.1
 ```
 
 <details>
@@ -169,7 +169,7 @@ dsh plugin --profile desktop add "file:<本仓库路径>"
 
 | 项目 | 支持范围 / 说明 |
 | --- | --- |
-| DSH 版本 | `>=0.3.0-rc.2 <0.4.0-0`（在 `0.3.0-rc.4` 实测验证） |
+| DSH 版本 | `>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（在 `0.3.0-rc.4` / `0.4.0-rc.1` 实测验证） |
 | 运行端 | DeepSeek Harness Desktop（桌面端）、`dsh web`（Web 端） |
 | 界面模式 | DSH 原生工作区侧边栏（DS Bot 模式下自动休眠） |
 | 安装形态 | 纯 JS Bundle，无 `postinstall` / 原生编译依赖 |
@@ -213,6 +213,7 @@ npm test
 
 ## 版本记录
 
+- **0.1.1** 适配 DSH 0.4.0-rc.1（兼容 0.4 工作区 `environments` 目录回退），并新增系列化插件图标 `icon.svg`。
 - **0.1.0** 首个公开版本：跨工作区「最近会话」聚合区域、活跃优先/按时间排序、紧凑单行/双行密度、5/8/12 条数配置与展开收起、折叠角标、原生右键菜单、`shell.overlay` 零侵入挂载与自动休眠。
 
 ## 参与贡献

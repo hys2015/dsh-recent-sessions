@@ -107,10 +107,20 @@ window.__ModuleLoader__.load({
       const items = workspacesSnapshot && Array.isArray(workspacesSnapshot.items)
         ? workspacesSnapshot.items
         : []
+      const environments = workspacesSnapshot && Array.isArray(workspacesSnapshot.environments)
+        ? workspacesSnapshot.environments
+        : []
       for (const ws of items) {
         if (!ws || typeof ws !== 'object') continue
         const rawTitle = typeof ws.title === 'string' ? ws.title.trim() : ''
-        const wsPath = typeof ws.path === 'string' ? ws.path.trim() : ''
+        let wsPath = typeof ws.path === 'string' ? ws.path.trim() : ''
+        if (wsPath === '' && typeof ws.defaultEnvironmentId === 'string' && ws.defaultEnvironmentId !== '') {
+          const env = environments.find((entry) => entry && entry.environmentId === ws.defaultEnvironmentId)
+          const firstDir = env && Array.isArray(env.resources)
+            ? env.resources.find((resource) => resource && typeof resource.path === 'string' && resource.path.trim() !== '')
+            : null
+          if (firstDir !== null) wsPath = firstDir.path.trim()
+        }
         const label = rawTitle !== '' ? rawTitle : (basenameOfPath(wsPath) || DEFAULT_WORKSPACE_LABEL)
         const info = {
           workspaceId: typeof ws.workspaceId === 'string' ? ws.workspaceId : null,
